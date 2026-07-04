@@ -2,36 +2,54 @@
 
 A lightweight, self-hosted incident tracking web app for solo developers and small ops teams.
 
+## Progress
+
+| Branch | Status | Notes |
+|--------|--------|-------|
+| `main` | ✓ | Initial spec + CLAUDE.md |
+| `feature/incident-ui` | ✓ | Frontend SPA complete (vanilla JS + Tailwind) |
+
 ## Stack
 
-| Layer | Technology |
-|-------|-----------|
-| Runtime | Node.js 20+ |
-| Backend | Express |
-| Frontend | React + Vite |
-| Database | SQLite (`better-sqlite3`) |
-| Styling | Tailwind CSS |
-| Email | Nodemailer |
-| Deployment | Docker Compose |
+| Layer | Technology | Status |
+|-------|-----------|--------|
+| Runtime | Node.js 20+ | planned |
+| Backend | Express | planned |
+| Frontend | Vanilla JS + Tailwind CDN | ✓ complete |
+| Database | SQLite (`better-sqlite3`) | planned |
+| Styling | Tailwind CSS | ✓ (CDN for now) |
+| Email | Nodemailer | planned |
+| Deployment | Docker Compose | planned |
+
+> **Note:** The frontend (`client/`) is currently a standalone SPA with mock data. No build step required — open `client/index.html` directly in a browser.
 
 ## Project Structure
 
 ```
 incident-monitor/
-├── server/          # Express API + DB layer
-│   ├── routes/      # Route handlers
-│   ├── db/          # SQLite setup and queries
-│   └── index.js     # Entry point
-├── client/          # React + Vite frontend
-│   ├── src/
-│   │   ├── components/
-│   │   ├── pages/
-│   │   └── main.jsx
-│   └── vite.config.js
+├── client/               # Standalone frontend SPA
+│   ├── index.html        # Shell + Tailwind CDN config
+│   ├── styles.css        # Theme, badges, timeline, animations
+│   └── app.js            # State, routing, rendering, actions
+├── server/               # (planned) Express API + DB layer
+│   ├── routes/
+│   ├── db/
+│   └── index.js
 ├── docs/
-│   └── brainstorms/ # Requirements documents
-├── docker-compose.yml
+│   └── brainstorms/      # Requirements documents
+├── docker-compose.yml    # (planned)
 └── CLAUDE.md
+```
+
+## Running the Frontend (No Build Step)
+
+```bash
+# Open directly in browser
+open client/index.html
+
+# Or serve with any static file server
+npx serve client/
+python -m http.server 8080 --directory client/
 ```
 
 ## Dev Commands
