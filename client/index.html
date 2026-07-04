@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Incident Monitor</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            mono: ['"JetBrains Mono"', '"Fira Code"', 'monospace'],
+          },
+          colors: {
+            navy: {
+              950: '#07080d',
+              900: '#0d0f18',
+              800: '#131622',
+              700: '#1a1e2e',
+              600: '#222740',
+              500: '#2d3352',
+            },
+            ink: {
+              primary: '#e8ecf4',
+              secondary: '#8b95b0',
+              tertiary: '#4a5270',
+              muted: '#2e3454',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-navy-950 text-ink-primary font-sans antialiased">
+
+  <div id="app" class="flex h-screen overflow-hidden">
+    <aside id="sidebar" class="w-[220px] min-w-[220px] bg-navy-900 border-r border-navy-700 flex flex-col"></aside>
+    <main id="main" class="flex-1 overflow-y-auto flex flex-col min-w-0"></main>
+  </div>
+
+  <div id="modal-overlay" class="modal-overlay hidden">
+    <div id="modal" class="modal-box"></div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
